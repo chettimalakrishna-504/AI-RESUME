@@ -12,7 +12,7 @@ import json
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import StreamingResponse
+from fastapi.responses import RedirectResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -974,10 +974,7 @@ def create_resume_docx(generated: dict) -> BytesIO:
 
 
 @app.get("/")
-def root():
-    return {
-        "message": "AI Workforce Intelligence API is running"
-    }
+def root():     return RedirectResponse(url="/ui/", status_code=307)
 
 @app.get("/health")
 def health():
